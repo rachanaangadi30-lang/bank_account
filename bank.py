@@ -1,10 +1,11 @@
+MIN_BALANCE = 2000
 def process_account(name, balance, deposit, withdraw):
   balance += deposit
-  if withdraw <= balance:
+  if balance - withdraw >= MIN_BALANCE:
     balance -= withdraw
   else:
-    print("Insufficient funds for withdrawal.")
-  return f"Customer: {name}, Updated Balance: Rs. {balance}"
+    print(f"Withdrawal denied! Minimum balance of RS. {MIN_BALANCE} required.")
+    return f"Customer: {name}, Updated Balance: Rs. {balance}"
 
 
 if __name__ == "__main__":
